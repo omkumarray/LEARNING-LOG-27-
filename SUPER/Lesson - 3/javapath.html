@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Java Backend Roadmap</title>
+
+    <style>
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #fff;
+            color: #111;
+            font-family: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .scroll {
+            overflow-x: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 130px repeat(4, minmax(190px, 1fr));
+            gap: 14px 14px;
+            min-width: 960px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .lvl, .step, .cell {
+            border: 2px solid #111;
+            border-radius: 14px;
+        }
+
+        .lvl {
+            height: 54px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: .5px;
+        }
+
+        .l1 {
+            background: #c6f6b4;
+        }
+
+        .l2 {
+            background: #fdf8a8;
+        }
+
+        .l3 {
+            background: #fed3b0;
+        }
+
+        .l4 {
+            background: #ffb1b1;
+        }
+
+        .step {
+            background: #000;
+            color: #fdfd1f;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 20px;
+            min-height: 76px;
+        }
+        
+
+        .cell {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 18px;
+            min-height: 76px;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.15;
+            background: #fff;
+        }
+
+        .ico {
+            flex: 0 0 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .ico.round {
+            border-radius: 50%;
+        }
+
+        .ico.plain {
+            background: none !important;
+            font-size: 30px;
+        }
+
+        .blank {
+            visibility: hidden;
+        }
+
+        @media (max-width: 640px) {
+            .cell {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="scroll">
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <script>
+        // [label, icon text, background color, shape]
+
+        const rows = [
+            [
+                ["Java Basics", "☕", "none"],
+                ["OOPs", "●", "#ec4899", "round"],
+                ["Collections", "☰", "#7c5cff"],
+                ["Git & GitHub", "⎇", "#f05133"]
+            ],
+
+            [
+                ["Streams & Lambdas", "‹›", "#a855f7"],
+                ["Multithreading", "▤", "#1d9bf0"],
+                ["Maven", "🪶", "none"],
+                ["JUnit", "5", "#25a162", "round"]
+            ],
+
+            [
+                ["SQL", "🛢", "#3b9cff", "round"],
+                ["PostgreSQL", "🐘", "none"],
+                ["JDBC", "▦", "#9a8fc7"],
+                ["Hibernate & JPA", "◆", "#8c7f52"]
+            ],
+
+            [
+                ["Spring Boot", "⏻", "#6db33f"],
+                ["REST APIs", "🔗", "none"],
+                ["Spring Security", "🛡", "#6db33f"],
+                ["JWT Auth", "✺", "#d63aff", "round"]
+            ],
+
+            [
+                ["Redis", "◈", "#d82c20"],
+                ["Kafka", "⚇", "none"],
+                ["Microservices", "▣", "#4b5563"],
+                ["Spring Cloud", "☁", "#6db33f", "round"]
+            ],
+
+            [
+                ["Docker", "🐳", "none"],
+                ["Kubernetes", "☸", "#326ce5", "round"],
+                ["AWS", "aws", "none"],
+                ["Spring AI", "✦", "#6db33f", "round"]
+            ]
+        ];
+
+        const g = document.getElementById("grid");
+
+        const add = (cls, html) => {
+            const d = document.createElement("div");
+            d.className = cls;
+            d.innerHTML = html;
+            g.appendChild(d);
+        };
+
+        add("blank", "");
+
+        ["LVL.1", "LVL.2", "LVL.3", "LVL.4"].forEach((t, i) =>
+            add("lvl l" + (i + 1), t)
+        );
+
+        rows.forEach((row, r) => {
+            add("step", "STEP " + (r + 1));
+
+            row.forEach(([label, icon, bg, shape]) => {
+                const cls =
+                    "ico" +
+                    (bg === "none" ? " plain" : "") +
+                    (shape ? " " + shape : "");
+
+                const style =
+                    bg === "none"
+                        ? ""
+                        : ' style="background:' + bg + '"';
+
+                const small =
+                    icon === "aws"
+                        ? ' style="font-size:16px;color:#232f3e;background:none"'
+                        : style;
+
+                add(
+                    "cell",
+                    '<span class="' + cls + '"' + small + '>' +
+                    icon +
+                    '</span><span>' +
+                    label.replace("&", "&amp;") +
+                    '</span>'
+                );
+            });
+        });
+    </script>
+
+</body>
+</html>
